@@ -1,0 +1,14 @@
+# Woodpecker 試用：對應 .drone.yml 的兩個 pipeline
+# 沒有 webhook（WOODPECKER_WEBHOOK_HOST 填假的）時，在 UI 按 Run pipeline 手動觸發
+when:
+  - event: [push, manual]
+
+steps:
+  # 對應 Drone 的 exec pipeline；這台 agent 是 docker backend，改在容器裡跑
+  - name: greeting
+    image: alpine:3.20
+    commands:
+      - echo hello world
+      - echo "event=$CI_PIPELINE_EVENT branch=$CI_COMMIT_BRANCH commit=$CI_COMMIT_SHA"
+      # 看 Drone plugin 依賴的 DRONE_* 變數還有沒有
+      - env | grep '^DRONE_' || echo "沒有 DRONE_* 變數"
